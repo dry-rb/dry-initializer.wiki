@@ -28,3 +28,6 @@ with 3 of 3 defaults used:   533233.4 i/s - 6.40x slower
 A single declaration of default values costs about 90% additional time. Its usage costs full 300%, and every next default adds 80% more.
 
 Avoid defaults when possible!
+
+[benchmark-options]: https://github.com/dryrb/dry-initializer/blob/master/benchmarks/options.rb
+[benchmark_several_defaults]: https://github.com/dryrb/dry-initializer/blob/master/benchmarks/several_defaults.rb
