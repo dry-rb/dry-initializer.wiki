@@ -31,22 +31,29 @@ Results for [the examples][benchmark_without_options]
 Benchmark for instantiation of plain arguments (params):
 
 ```
-         Core Struct:  4520294.5 i/s
-        value_struct:  4479181.2 i/s - same-ish: difference falls within error
-          plain Ruby:  4161762.2 i/s - 1.09x slower
-     dry-initializer:  3981426.3 i/s - 1.14x slower
-             concord:  1372696.9 i/s - 3.29x slower
-              values:   637396.9 i/s - 7.09x slower
-         attr_extras:   556342.9 i/s - 8.13x slower
+        value_struct:  4179441.8 i/s
+         Core Struct:  4177375.0 i/s - same-ish: difference falls within error
+          plain Ruby:  3973097.1 i/s - 1.05x  slower
+     dry-initializer:  2470507.5 i/s - 1.69x  slower
+             concord:  1305579.7 i/s - 3.20x  slower
+              values:   582277.0 i/s - 7.18x  slower
+         attr_extras:   524370.9 i/s - 7.97x  slower
 ```
 
-Benchmark for instantiation of named arguments (options)
+Version v0.12.0 (as well as 1.0.0) becomes 40% slower because of new features like the following:
 
-```
-     dry-initializer:  1020257.3 i/s
-          plain Ruby:  1009705.8 i/s - same-ish: difference falls within error
-              kwattr:   394574.0 i/s - 2.59x slower
-               anima:   377387.8 i/s - 2.70x slower
+```ruby
+class Foo
+  extend Dry::Initializer::Mixin
+
+  param  :name
+  option :name
+  option :'first name', as: :name
+end
+
+Foo.new('Andy').name               # => 'Andy'
+Foo.new(name: 'Andy').name         # => 'Andy'
+Foo.new('first name': 'Andy').name # => 'Andy' (notice the source key cannot be used as a variable name!)
 ```
 
 ### With Default Values
@@ -54,10 +61,10 @@ Benchmark for instantiation of named arguments (options)
 Results for [the examples][benchmark_with_defaults]
 
 ```
-          plain Ruby:  3534979.5 i/s
-     dry-initializer:   657308.4 i/s - 5.38x slower
-              kwattr:   581691.0 i/s - 6.08x slower
-         active_attr:   309211.0 i/s - 11.43x slower
+          plain Ruby:  3363360.8 i/s
+     dry-initializer:   589707.7 i/s - 5.70x  slower
+              kwattr:   581279.6 i/s - 5.79x  slower
+         active_attr:   296084.0 i/s - 11.36x  slower
 ```
 
 ### With Type Constraints
@@ -65,23 +72,14 @@ Results for [the examples][benchmark_with_defaults]
 Results for [the examples][benchmark_with_types]
 
 ```
-          plain Ruby:   951574.7 i/s
-     dry-initializer:   701676.7 i/s - 1.36x slower
-     fast_attributes:   562646.4 i/s - 1.69x slower
-              virtus:   143113.3 i/s - 6.65x slower
+          plain Ruby:  1005285.5 i/s
+     dry-initializer:   650681.4 i/s - 1.54x  slower
+     fast_attributes:   549829.7 i/s - 1.83x  slower
+              virtus:   134335.2 i/s - 7.48x  slower
 ```
 
-### With Default Values and Type Constraints
-
-Results for [the examples][benchmark_with_types_and_defaults]
-
-```
-          plain Ruby:  2887933.4 i/s
-     dry-initializer:   532508.0 i/s - 5.42x slower
-              virtus:   183347.1 i/s - 15.75x slower
-```
-
-To recap, `dry-initializer` is a fastest DSL for rubies 2.2+ except for cases when core `Struct` is sufficient.
+To recap, `dry-initializer` is still a fastest DSL for rubies 2.2+.
+Possibly you shouldn't need it in cases when core `Struct` is sufficient.
 
 [benchmark_without_options]: https://github.com/dryrb/dry-initializer/blob/master/benchmarks/without_options.rb
 [benchmark_with_defaults]: https://github.com/dryrb/dry-initializer/blob/master/benchmarks/with_defaults.rb
