@@ -31,16 +31,16 @@ Results for [the examples][benchmark_without_options]
 Benchmark for instantiation of plain arguments (params):
 
 ```
-        value_struct:  4179441.8 i/s
-         Core Struct:  4177375.0 i/s - same-ish: difference falls within error
-          plain Ruby:  3973097.1 i/s - 1.05x  slower
-     dry-initializer:  2470507.5 i/s - 1.69x  slower
-             concord:  1305579.7 i/s - 3.20x  slower
-              values:   582277.0 i/s - 7.18x  slower
-         attr_extras:   524370.9 i/s - 7.97x  slower
+         Core Struct:  4269121.3 i/s
+        value_struct:  4245105.0 i/s - same-ish: difference falls within error
+          plain Ruby:  4020812.3 i/s - 1.06x  slower
+     dry-initializer:  2293307.2 i/s - 1.86x  slower
+             concord:  1327294.8 i/s - 3.22x  slower
+              values:   594452.4 i/s - 7.18x  slower
+         attr_extras:   537393.7 i/s - 7.94x  slower
 ```
 
-Version v0.12.0 (as well as 1.0.0) becomes 40% slower because of new features like the following:
+Version `1.0.0` becomes 50% slower compared to `0.11.0` because of new features like the following:
 
 ```ruby
 class Foo
@@ -56,26 +56,26 @@ Foo.new(name: 'Andy').name         # => 'Andy'
 Foo.new('first name': 'Andy').name # => 'Andy' (notice the source key cannot be used as a variable name!)
 ```
 
-### With Default Values
-
-Results for [the examples][benchmark_with_defaults]
-
-```
-          plain Ruby:  3363360.8 i/s
-     dry-initializer:   589707.7 i/s - 5.70x  slower
-              kwattr:   581279.6 i/s - 5.79x  slower
-         active_attr:   296084.0 i/s - 11.36x  slower
-```
-
 ### With Type Constraints
 
 Results for [the examples][benchmark_with_types]
 
 ```
-          plain Ruby:  1005285.5 i/s
-     dry-initializer:   650681.4 i/s - 1.54x  slower
-     fast_attributes:   549829.7 i/s - 1.83x  slower
-              virtus:   134335.2 i/s - 7.48x  slower
+          plain Ruby:  1533004.5 i/s
+     dry-initializer:  1212629.0 i/s - 1.26x  slower
+     fast_attributes:   554647.9 i/s - 2.76x  slower
+              virtus:   146798.5 i/s - 10.44x  slower
+```
+
+### With Default Values
+
+Results for [the examples][benchmark_with_defaults]
+
+```
+          plain Ruby:  3243734.9 i/s
+     dry-initializer:   591520.7 i/s - 5.48x  slower
+              kwattr:   584134.9 i/s - 5.55x  slower
+         active_attr:   297999.2 i/s - 10.89x  slower
 ```
 
 To recap, `dry-initializer` is still a fastest DSL for rubies 2.2+.
